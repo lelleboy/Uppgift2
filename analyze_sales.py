@@ -6,6 +6,7 @@ import locale
 
 def load_sales(filename):
     products = {}  #ordbok dictionary
+    all_products = []  #lista list
 
     with open(filename, 'r') as file:
         reader = csv.DictReader(file)
@@ -21,17 +22,19 @@ def load_sales(filename):
             else:
                 products[product] = sales
                 
-    return products
+    return all_products, products
                 
-def analyze_sales_data():    
+def analyze_sales_data(all_products, products):    
     #TODO: Hitta den mest sålda produkten (TIPS! Använd Counter från collections)
     
+    product_räknare = Counter(all_products)
+    most_sold_product = product_räknare.most_common(1)[0]
+    print(f"Mest sålda produkt:\"{most_sold_product}\", Antal:{most_sold_product[1]}")
     
     #TODO: Hitta den mest lukrativa produkten med max: max(products, key=products.get)
-    most_lucrative_product = 0
-    
-    print(f"Mest sålda produkt: ??, Antal: ??")
-    print(f"Mest lukrativa produkt: \"{most_lucrative_product}\" med försäljning på {locale.currency(0,grouping=True)}") #TODO: BONUS: kan du skapa en funktion som skriver ut rätt formaterad valuta istället för detta?
+    most_lucrative_product = max(products, key=products.get)
+    print("mest lukritiva:",most_lucrative_product)
+    print("Hur mycket kostar den mest lukritiva:",products[most_lucrative_product])
 
 
 # Sätt språkinställning till svenska (Sverige) används för att skriva ut formaterad valuta
