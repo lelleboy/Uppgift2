@@ -3,11 +3,11 @@ import os
 
 os.system('cls')
 
-<<<<<<< HEAD
+
 Values = [1,4,6,4,8]
-=======
+
 values = [1, 4, 6, 4, 8]   #lista
->>>>>>> eb3ddf06ddacef72d9aa8f16f2cf920b9106c0d5
+
 
 most_common_numbers = Counter(Values)
 
